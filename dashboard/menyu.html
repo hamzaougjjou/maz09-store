@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="منصة إنشاء منيو رقمي احترافي للمطاعم والمقاهي - اطبع QR وابدأ البيع في دقائق">
+    <title>منيو - منصة المنيو الرقمي | Menyu</title>
+
+
+
+    <!-- Google Fonts - Arabic -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@100;200;300;400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary: #D4AF37;
+            --primary-dark: #1B4332;
+            --bg-dark: #0F1419;
+            --bg-light: #FFFFFF;
+            --text-dark: #1a1a1a;
+            --text-light: #f5f5f5;
+            --accent: #2D6A4F;
+        }
+
+        * {
+            font-family: "IBM Plex Sans Arabic", sans-serif;
+
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.8s ease-in-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: var(--text-dark);
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-primary:hover {
+            background-color: transparent;
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-light);
+            padding: 12px 32px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--text-light);
+            color: var(--text-dark);
+            transform: translateY(-2px);
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.15);
+        }
+
+        .pricing-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid rgba(212, 175, 55, 0.2);
+            border-radius: 16px;
+            padding: 32px 24px;
+            transition: all 0.3s ease;
+        }
+
+        .pricing-card.featured {
+            border-color: var(--primary);
+            transform: scale(1.05);
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .pricing-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-8px);
+        }
+
+        .testimonial-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            transition: all 0.3s ease;
+        }
+
+        .testimonial-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(212, 175, 55, 0.15);
+        }
+
+        .nav-link {
+            color: var(--text-light);
+            transition: all 0.3s ease;
+            padding-bottom: 2px;
+            border-bottom: 2px solid transparent;
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+    </style>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- <link rel="stylesheet" href="https://maz09.com/build/assets/app-Z8Iz9q-q.css"> -->
+</head>
+
+<body class="bg-gray-900 text-white">
+    <!-- Navigation -->
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-gray-900 bg-opacity-95 backdrop-blur border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="text-2xl font-bold gradient-text">منيو</div>
+
+            <div class="hidden md:flex gap-8 items-center">
+                <a href="#features" class="nav-link">المميزات</a>
+                <a href="#how-it-works" class="nav-link">كيفية العمل</a>
+                <a href="#pricing" class="nav-link">الأسعار</a>
+                <a href="#testimonials" class="nav-link">العملاء</a>
+                <button onclick="openMenuForm()" class="btn-primary text-sm">اطلب نسحتك</button>
+            </div>
+
+            <button onclick="openMenuForm()" class="md:hidden btn-primary text-sm">اطلب نسحتك</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="flex items-center justify-center bg-gradient-to-b from-gray-900 via-gray-900 to-gray-800 pt-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <!-- Left Content -->
+            <div class="fade-in">
+                <h1 style="line-height: 90px;" class="text-5xl lg:text-6xl font-black leading-[60px] mb-6">
+                    أنشئ منيو رقمي احترافي
+                    <span class="gradient-text">
+                        لمطعمك
+                    </span>
+                    في دقائق
+                </h1>
+                <p class="text-xl text-gray-300 mb-8 leading-[60px]">
+                    منصة ذكية تتيح لصاحب المطعم إنشاء منيو رقمي، مولد QR، نظام طلبات، و3 تصاميم احترافية جاهزة للاستخدام
+                    الفوري.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button onclick="openMenuForm()" class="btn-primary text-lg">اطلب نسحتك مجاناً</button>
+                    <button class="btn-secondary text-lg">مشاهدة العرض التوضيحي</button>
+                </div>
+                <div class="mt-12 grid grid-cols-3 gap-4">
+                    <div>
+                        <div class="text-3xl font-bold gradient-text">5000+</div>
+                        <p class="text-gray-400">مطعم نشط</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold gradient-text">98%</div>
+                        <p class="text-gray-400">رضا المستخدمين</p>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold gradient-text">24/7</div>
+                        <p class="text-gray-400">دعم فني</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Image -->
+            <div class="fade-in flex justify-center">
+                <img src="https://i.pinimg.com/736x/88/8e/2f/888e2f029a351a14b4eee3302a83e3e8.jpg"
+                    alt="منيو رقمي على الهاتف" class="rounded-2xl shadow-sm w-64 md:w-[350px] transform rotate-[20deg]">
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">المميزات الرئيسية</h2>
+                <p class="text-xl text-gray-400">كل ما تحتاجه لإدارة مطعمك بنجاح</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Feature 1 -->
+                <div class="feature-card fade-in">
+                    <div class="text-4xl mb-4">✨</div>
+                    <h3 class="text-xl font-bold mb-3">إنشاء منيو احترافي</h3>
+                    <p class="text-gray-400">صمم منيوك بسهولة دون الحاجة إلى خبرة تقنية</p>
+                </div>
+
+                <!-- Feature 2 -->
+                <div class="feature-card fade-in" style="animation-delay: 0.1s">
+                    <div class="text-4xl mb-4">🎨</div>
+                    <h3 class="text-xl font-bold mb-3">3 تصاميم جاهزة</h3>
+                    <p class="text-gray-400">Basic - Medium - Premium اختر ما يناسب أسلوبك</p>
+                </div>
+
+                <!-- Feature 3 -->
+                <div class="feature-card fade-in" style="animation-delay: 0.2s">
+                    <div class="text-4xl mb-4">🛒</div>
+                    <h3 class="text-xl font-bold mb-3">نظام الطلبات</h3>
+                    <p class="text-gray-400">سلة مشتريات كاملة مع إدارة الطلبات</p>
+                </div>
+
+                <!-- Feature 4 -->
+                <div class="feature-card fade-in" style="animation-delay: 0.3s">
+                    <div class="text-4xl mb-4">📱</div>
+                    <h3 class="text-xl font-bold mb-3">QR Code ذكي</h3>
+                    <p class="text-gray-400">اطبع QR وابدأ البيع فوراً</p>
+                </div>
+
+                <!-- Feature 5 -->
+                <div class="feature-card fade-in" style="animation-delay: 0.4s">
+                    <div class="text-4xl mb-4">📊</div>
+                    <h3 class="text-xl font-bold mb-3">لوحة تحكم كاملة</h3>
+                    <p class="text-gray-400">تابع مبيعاتك وإحصائياتك بسهولة</p>
+                </div>
+
+                <!-- Feature 6 -->
+                <div class="feature-card fade-in" style="animation-delay: 0.5s">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-xl font-bold mb-3">تخصيص كامل</h3>
+                    <p class="text-gray-400">ألوان وشعار وتصميم خاص بك</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section id="how-it-works" class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">كيفية العمل</h2>
+                <p class="text-xl text-gray-400">5 خطوات بسيطة لتفعيل منيوك الرقمي</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-6">
+                <!-- Step 1 -->
+                <div class="text-center fade-in">
+                    <div
+                        class="bg-gradient-to-br from-yellow-400 to-yellow-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        1</div>
+                    <h3 class="font-bold text-lg mb-2">سجل حساب</h3>
+                    <p class="text-gray-400 text-sm">أنشئ حسابك بالبريد الإلكتروني</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="hidden md:flex items-center justify-center">
+                    <div class="text-3xl text-yellow-400">←</div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="text-center fade-in" style="animation-delay: 0.1s">
+                    <div
+                        class="bg-gradient-to-br from-yellow-400 to-yellow-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        2</div>
+                    <h3 class="font-bold text-lg mb-2">أضف مطعمك</h3>
+                    <p class="text-gray-400 text-sm">أدخل بيانات مطعمك</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="hidden md:flex items-center justify-center">
+                    <div class="text-3xl text-yellow-400">←</div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="text-center fade-in" style="animation-delay: 0.2s">
+                    <div
+                        class="bg-gradient-to-br from-yellow-400 to-yellow-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        3</div>
+                    <h3 class="font-bold text-lg mb-2">أضف المنتجات</h3>
+                    <p class="text-gray-400 text-sm">حمّل صور وأسعار</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="hidden md:flex items-center justify-center">
+                    <div class="text-3xl text-yellow-400">←</div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="text-center fade-in" style="animation-delay: 0.3s">
+                    <div
+                        class="bg-gradient-to-br from-yellow-400 to-yellow-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        4</div>
+                    <h3 class="font-bold text-lg mb-2">اختر التصميم</h3>
+                    <p class="text-gray-400 text-sm">حدد المظهر المفضل</p>
+                </div>
+
+                <!-- Arrow -->
+                <div class="hidden md:flex items-center justify-center">
+                    <div class="text-3xl text-yellow-400">←</div>
+                </div>
+
+                <div class="text-center fade-in" style="animation-delay: 0.3s">
+                    <div
+                        class="bg-gradient-to-br from-yellow-400 to-yellow-500 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-4 text-2xl font-bold">
+                        5</div>
+                    <h3 class="font-bold text-lg mb-2">اطبع QR وابدأ!</h3>
+                    <p class="text-gray-400 text-sm">شارك منيوك مع الزبائن</p>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <!-- Showcase Section -->
+    <section class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">التصاميم المتاحة</h2>
+                <p class="text-xl text-gray-400">اختر التصميم الذي يناسب هويتك</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Design 1 -->
+                <div
+                    class="rounded-xl overflow-hidden shadow-2xl fade-in hover:transform hover:scale-105 transition duration-300">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&q=80" alt="تصميم Basic"
+                        class="w-full h-64 object-cover">
+                    <div class="bg-gray-800 p-6">
+                        <h3 class="text-xl font-bold mb-2">تصميم Basic</h3>
+                        <p class="text-gray-400">تصميم بسيط وأنيق للمطاعم الناشئة</p>
+                    </div>
+                </div>
+
+                <!-- Design 2 -->
+                <div class="rounded-xl overflow-hidden shadow-2xl fade-in hover:transform hover:scale-105 transition duration-300"
+                    style="animation-delay: 0.1s">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&q=80"
+                        alt="تصميم Medium" class="w-full h-64 object-cover">
+                    <div class="bg-gray-800 p-6 border-t-2 border-yellow-400">
+                        <h3 class="text-xl font-bold mb-2">تصميم Medium</h3>
+                        <p class="text-gray-400">تصميم حديث مع ميزات متقدمة</p>
+                    </div>
+                </div>
+
+                <!-- Design 3 -->
+                <div class="rounded-xl overflow-hidden shadow-2xl fade-in hover:transform hover:scale-105 transition duration-300"
+                    style="animation-delay: 0.2s">
+                    <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=400&q=80"
+                        alt="تصميم Premium" class="w-full h-64 object-cover">
+                    <div class="bg-gray-800 p-6">
+                        <h3 class="text-xl font-bold mb-2">تصميم Premium</h3>
+                        <p class="text-gray-400">تصميم احترافي بكل المميزات</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 bg-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">باقات الأسعار</h2>
+                <p class="text-xl text-gray-400">اختر الخطة التي تناسب احتياجاتك</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Basic Plan -->
+                <div class="pricing-card fade-in">
+                    <h3 class="text-2xl font-bold mb-4">مجاني</h3>
+                    <div class="text-4xl font-bold mb-6">
+                        <span class="text-gray-300">MAD</span>
+                        <span class="gradient-text">0</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li>✓ منيو واحد</li>
+                        <li>✓ 50 منتج</li>
+                        <li>✓ QR Code بسيط</li>
+                        <li>✗ نظام طلبات</li>
+                        <li>✗ تحليلات</li>
+                    </ul>
+                    <button onclick="openMenuForm()" class="btn-primary w-full">اطلب نسحتك</button>
+                </div>
+
+                <!-- Standard Plan -->
+                <div class="pricing-card featured fade-in" style="animation-delay: 0.1s">
+                    <div class="bg-yellow-400 text-black px-3 py-1 rounded-full inline-block mb-4 font-bold text-sm">
+                        الأفضل</div>
+                    <h3 class="text-2xl font-bold mb-4">قياسي</h3>
+                    <div class="text-4xl font-bold mb-6">
+                        <span class="text-gray-300">MAD</span>
+                        <span class="gradient-text">99</span>
+                        <span class="text-gray-400 text-lg">/شهر</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li>✓ 3 منيوات</li>
+                        <li>✓ 500 منتج</li>
+                        <li>✓ QR Code ذكي</li>
+                        <li>✓ نظام طلبات</li>
+                        <li>✗ تحليلات متقدمة</li>
+                    </ul>
+                    <button class="btn-primary w-full">اشترك الآن</button>
+                </div>
+
+                <!-- Premium Plan -->
+                <div class="pricing-card fade-in" style="animation-delay: 0.2s">
+                    <h3 class="text-2xl font-bold mb-4">برو</h3>
+                    <div class="text-4xl font-bold mb-6">
+                        <span class="text-gray-300">MAD</span>
+                        <span class="gradient-text">299</span>
+                        <span class="text-gray-400 text-lg">/شهر</span>
+                    </div>
+                    <ul class="space-y-4 mb-8 text-gray-300">
+                        <li>✓ منيوات غير محدودة</li>
+                        <li>✓ منتجات غير محدودة</li>
+                        <li>✓ QR Code متقدم</li>
+                        <li>✓ نظام طلبات كامل</li>
+                        <li>✓ تحليلات وتقارير</li>
+                    </ul>
+                    <button class="btn-primary w-full">اشترك الآن</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-20 bg-gray-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold mb-4">آراء العملاء</h2>
+                <p class="text-xl text-gray-400">ماذا يقول عملاؤنا عنا</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-card fade-in">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=48&q=80" alt="محمد"
+                            class="w-12 h-12 rounded-full">
+                        <div>
+                            <h4 class="font-bold">محمد أحمد</h4>
+                            <p class="text-gray-400 text-sm">صاحب مطعم الشرقية</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"منيو غيرت طريقة عملي! زادت الطلبات بنسبة 40% في الشهر الأول"</p>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-card fade-in" style="animation-delay: 0.1s">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=48&q=80" alt="فاطمة"
+                            class="w-12 h-12 rounded-full">
+                        <div>
+                            <h4 class="font-bold">فاطمة علي</h4>
+                            <p class="text-gray-400 text-sm">مالكة كافيه الواحة</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"التطبيق سهل الاستخدام جداً وخدمة العملاء ممتازة"</p>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-card fade-in" style="animation-delay: 0.2s">
+                    <div class="flex items-center gap-4 mb-4">
+                        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=48&q=80" alt="علي"
+                            class="w-12 h-12 rounded-full">
+                        <div>
+                            <h4 class="font-bold">علي محمود</h4>
+                            <p class="text-gray-400 text-sm">مدير مطعم الذهب</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-300">"استثمار ذكي أعطاني ميزة تنافسية عن المطاعم الأخرى"</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA Section -->
+    <section class="py-20 bg-gradient-to-r from-gray-900 via-gray-800 to-gray-900 border-t border-yellow-400">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center fade-in">
+            <h2 class="text-4xl lg:text-5xl font-bold mb-6">ابدأ منيو مطعمك الآن</h2>
+            <p class="text-xl text-gray-300 mb-8">في أقل من 5 دقائق وبدون أي خبرة تقنية</p>
+            <button class="btn-primary text-xl px-10 py-4">ابدأ مجاناً الآن</button>
+        </div>
+    </section>
+    <!-- Newsletter Section -->
+    <section class="py-20 bg-gray-900 text-white" dir="rtl">
+        <div class="max-w-3xl mx-auto px-6 text-center fade-in">
+
+            <h2 class="text-3xl md:text-4xl font-bold mb-4">
+                اشترك في النشرة البريدية
+            </h2>
+
+            <p class="text-gray-400 mb-8 text-lg">
+                كن أول من يحصل على آخر التحديثات، الميزات الجديدة، والعروض الخاصة لمنصة المنيو الرقمي.
+            </p>
+
+            <form class="flex flex-col md:flex-row items-center gap-4" onsubmit="subscribeNewsletter(event)">
+
+                <input type="email" id="newsletter-email" placeholder="أدخل بريدك الإلكتروني"
+                    class="w-full md:flex-1 py-3 px-4 rounded-xl bg-gray-800 border border-gray-700 text-white focus:ring-2 focus:ring-green-500 outline-none"
+                    required>
+
+                <button type="submit" class="btn-primary py-3 px-8 rounded-xl text-white font-bold transition-all">
+                    اشترك الآن
+                </button>
+            </form>
+
+            <p id="newsletter-msg" class="text-green-400 mt-4 hidden">
+                ✔ تم اشتراكك بنجاح!
+            </p>
+
+        </div>
+    </section>
+    <!-- Footer -->
+    <footer class="bg-gray-950 border-t border-gray-800 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8 mb-12">
+                <!-- Brand -->
+                <div>
+                    <h3 class="text-2xl font-bold gradient-text mb-4">منيو</h3>
+                    <p class="text-gray-400">منصة المنيو الرقمي الذكية</p>
+                </div>
+
+                <!-- Links -->
+                <div>
+                    <h4 class="font-bold mb-4">المنصة</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-yellow-400 transition">عن المنصة</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">المميزات</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">الأسعار</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support -->
+                <div>
+                    <h4 class="font-bold mb-4">الدعم</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-yellow-400 transition">مركز المساعدة</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">تواصل معنا</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">الأسئلة الشائعة</a></li>
+                    </ul>
+                </div>
+
+                <!-- Legal -->
+                <div>
+                    <h4 class="font-bold mb-4">القانوني</h4>
+                    <ul class="space-y-2 text-gray-400">
+                        <li><a href="#" class="hover:text-yellow-400 transition">الشروط والأحكام</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">سياسة الخصوصية</a></li>
+                        <li><a href="#" class="hover:text-yellow-400 transition">سياسة الاستخدام</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div
+                class="border-t border-gray-800 pt-8 flex flex-col md:flex-row justify-between items-center text-gray-400">
+                <p>&copy; 2025 منيو. جميع الحقوق محفوظة.</p>
+                <div class="flex gap-6 mt-4 md:mt-0">
+                    <a href="#" class="hover:text-yellow-400 transition">Facebook</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Instagram</a>
+                    <a href="#" class="hover:text-yellow-400 transition">Twitter</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <!-- Overlay -->
+    <div id="menuFormOverlay" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden z-40" onclick="closeMenuForm()">
+    </div>
+
+    <!-- Popup Modal -->
+    <div id="menuFormModal"
+        class="fixed top-1/2 left-1/2 w-[90%] max-w-lg bg-white text-black rounded-2xl shadow-2xl p-6 transform -translate-x-1/2 -translate-y-1/2 scale-75 opacity-0 transition-all duration-300 z-50"
+        dir="rtl">
+
+        <h2 class="text-2xl font-bold mb-4 text-center">طلب منيو احترافي</h2>
+
+        <form onsubmit="submitMenuRequest(event)" class="space-y-4">
+
+            <!-- Restaurant Name AR -->
+            <div>
+                <label class="font-semibold">اسم المطعم بالعربية</label>
+                <input type="text" required
+                    class="w-full mt-1 p-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 outline-none">
+            </div>
+
+            <!-- Restaurant Name EN -->
+            <div>
+                <label class="font-semibold">اسم المطعم بالإنجليزية</label>
+                <input type="text"
+                    class="w-full mt-1 p-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 outline-none">
+            </div>
+
+            <!-- Logo -->
+            <div>
+                <label class="font-semibold">شعار المطعم (Logo)</label>
+                <input type="file" accept="image/*"
+                    class="w-full mt-1 p-3 rounded-xl border border-gray-300 bg-gray-50 cursor-pointer">
+            </div>
+
+            <!-- Phone / WhatsApp -->
+            <div>
+                <label class="font-semibold">رقم الهاتف / واتساب</label>
+                <input type="text" required
+                    class="w-full mt-1 p-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 outline-none">
+            </div>
+
+            <!-- Address -->
+            <div>
+                <label class="font-semibold">العنوان</label>
+                <input type="text"
+                    class="w-full mt-1 p-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 outline-none">
+            </div>
+
+            <!-- Email -->
+            <div>
+                <label class="font-semibold">البريد الإلكتروني</label>
+                <input type="email"
+                    class="w-full mt-1 p-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-green-500 outline-none">
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit"
+                class="w-fir btn-primary hover:btn-secondary text-white p-3 rounded-xl font-bold mt-4">
+                إرسال الطلب
+            </button>
+        </form>
+
+        <button onclick="closeMenuForm()"
+            class="absolute top-3 left-3 text-gray-600 hover:text-black text-xl font-bold">
+            ×
+        </button>
+    </div>
+
+    <script>
+        function openMenuForm() {
+            document.getElementById("menuFormOverlay").classList.remove("hidden");
+
+            const modal = document.getElementById("menuFormModal");
+            modal.classList.remove("scale-75", "opacity-0");
+            modal.classList.add("scale-100", "opacity-100");
+        }
+
+        function closeMenuForm() {
+            document.getElementById("menuFormOverlay").classList.add("hidden");
+
+            const modal = document.getElementById("menuFormModal");
+            modal.classList.add("scale-75", "opacity-0");
+            modal.classList.remove("scale-100", "opacity-100");
+        }
+
+        function submitMenuRequest(e) {
+            e.preventDefault();
+
+            alert("✔ تم إرسال طلبك بنجاح! سنقوم بالتواصل معك قريباً.");
+            closeMenuForm();
+        }
+    </script>
+
+    <!-- JavaScript for animations and interactions -->
+    <script>
+        // Fade-in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const delay = entry.target.style.animationDelay || '0s';
+                    entry.target.style.opacity = '1';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Smooth scroll for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Button click handlers
+        document.querySelectorAll('.btn-primary, .btn-secondary').forEach(btn => {
+            btn.addEventListener('click', function () {
+                console.log('Button clicked:', this.textContent);
+                // Add your action here
+            });
+        });
+
+        // Navbar background on scroll
+        const navbar = document.querySelector('nav');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.style.backgroundColor = 'rgba(15, 20, 25, 0.98)';
+            } else {
+                navbar.style.backgroundColor = 'rgba(15, 20, 25, 0.95)';
+            }
+        });
+    </script>
+</body>
+
+</html>

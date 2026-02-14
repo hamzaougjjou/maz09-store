@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>توثيق API الطلبات</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 text-right">
+    <div class="max-w-4xl mx-auto p-6 bg-white shadow-lg mt-10 rounded-lg">
+        <h1 class="text-2xl font-bold mb-4 text-blue-600">توثيق API الطلبات</h1>
+        
+        <section class="mb-6">
+            <h2 class="text-xl font-semibold mb-2">إنشاء طلب جديد</h2>
+            <p class="text-gray-700">يتيح هذا الـ API إمكانية إنشاء طلب جديد من خلال إرسال بيانات الطلب.</p>
+        </section>
+        
+        <section class="mb-6">
+            <h3 class="text-lg font-medium">طريقة الطلب:</h3>
+            <code class="bg-gray-200 p-2 rounded block mt-2">POST /api/orders</code>
+        </section>
+        
+        <section class="mb-6">
+            <h3 class="text-lg font-medium">البيانات المطلوبة:</h3>
+            <ul class="list-disc pr-5 text-gray-700">
+                <li><strong>name</strong>: اسم العميل (نصي)</li>
+                <li><strong>phone</strong>: رقم الهاتف (نصي)</li>
+                <li><strong>city</strong>: المدينة (نصي)</li>
+                <li><strong>address</strong>: العنوان (نصي)</li>
+                <li><strong>amount</strong>: إجمالي الطلب (رقمي)</li>
+                <li><strong>remarks</strong>: ملاحظات إضافية (نصي اختياري)</li>
+                <li><strong>product</strong>: معرف المنتج في حال كان الطلب لمنتج واحد (نصي اختياري)</li>
+                <li><strong>cart</strong>: بيانات السلة بصيغة JSON في حال الطلب المتعدد</li>
+            </ul>
+        </section>
+        
+        <section class="mb-6">
+            <h3 class="text-lg font-medium">الاستجابة الناجحة:</h3>
+            <pre class="bg-gray-200 p-4 rounded text-sm">
+{
+    "success": true,
+    "message": "لقد تم تأكيد طلبيتكم",
+    "order": { ... بيانات الطلب }
+}
+            </pre>
+        </section>
+        
+        <section class="mb-6">
+            <h3 class="text-lg font-medium">استجابة الخطأ:</h3>
+            <pre class="bg-gray-200 p-4 rounded text-sm">
+{
+    "success": false,
+    "message": "لم يتم تأكيد طلبيتكم"
+}
+            </pre>
+        </section>
+    </div>
+</body>
+</html>
